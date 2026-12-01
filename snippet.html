@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarginPulse SG — Multi-Channel & TikTok Shop Profit Intelligence</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              850: '#111827',
+              900: '#0B0F19',
+              950: '#060911',
+            },
+            brand: {
+              teal: '#14B8A6',
+              rose: '#F43F5E',
+              amber: '#F59E0B',
+              indigo: '#6366F1',
+              cyan: '#06B6D4'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (xlsx) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      background-color: #060911;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .sortable:hover {
+      color: #38BDF8;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500 selection:text-white pb-16">
+
+  <!-- Top Navigation / Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight text-white">MarginPulse <span class="text-indigo-400">SG</span></h1>
+            <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 rounded-full">9% GST Ready</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">TikTok Shop, Shopee & Shopify True Unit Economics Engine</p>
+        </div>
+      </div>
+
+      <!-- Actions: Upload, Sample CSV, Reset -->
+      <div class="flex items-center gap-2.5">
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" class="hidden" />
+        
+        <button onclick="document.getElementById('fileInput').click()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          Upload Client CSV/XLSX
+        </button>
+
+        <button onclick="downloadSampleCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Download Sample CSV
+        </button>
+
+        <button onclick="resetDemoData()" title="Reset to Default SG Demo Data" class="p-2 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-white/10 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <!-- Toast Notification Banner (Hidden by default) -->
+    <div id="toastBanner" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-xs text-emerald-300 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="toastMessage">File imported successfully.</span>
+      </div>
+      <button onclick="document.getElementById('toastBanner').classList.add('hidden')" class="text-emerald-400 hover:text-white">&times;</button>
+    </div>
+
+    <!-- Filter & Interactive Scenario Control Bar -->
+    <section class="glass-card rounded-xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Search -->
+        <div class="relative min-w-[220px] flex-1 sm:flex-initial">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search SKU or Product..." class="w-full pl-9 pr-3 py-1.5 bg-slate-900/90 border border-white/10 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <!-- Channel Filter -->
+        <div class="flex items-center gap-1.5">
+          <label class="text-[11px] text-slate-400 font-medium">Channel:</label>
+          <select id="channelFilter" onchange="applyFilters()" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">All Channels</option>
+            <option value="TikTok Shop">TikTok Shop SG</option>
+            <option value="Shopee">Shopee SG</option>
+            <option value="Shopify">Shopify D2C</option>
+          </select>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex items-center gap-1.5">
+          <label class="text-[11px] text-slate-400 font-medium">Category:</label>
+          <select id="categoryFilter" onchange="applyFilters()" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">All Categories</option>
+            <option value="Beauty/Skincare">Beauty/Skincare</option>
+            <option value="Lifestyle">Lifestyle</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+
+        <!-- Margin Status Filter -->
+        <div class="flex items-center gap-1.5">
+          <label class="text-[11px] text-slate-400 font-medium">P&amp;L Status:</label>
+          <select id="marginFilter" onchange="applyFilters()" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">All SKUs</option>
+            <option value="PROFITABLE">Profitable (&gt; 0% Margin)</option>
+            <option value="LOSS">Loss-Making (&lt; 0% Silent Killers)</option>
+            <option value="LOW_MARGIN">Thin Margin (0% – 10%)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live What-If Margin Simulator Sliders -->
+      <div class="flex flex-wrap items-center gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">What-If Simulator</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-[11px] text-slate-400">Ad Spend Trim:</label>
+          <input type="range" id="adTrimSlider" min="-50" max="50" step="5" value="0" oninput="applyFilters()" class="w-20 accent-indigo-500 cursor-pointer" />
+          <span id="adTrimValue" class="text-xs font-mono text-slate-200 w-9">0%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-[11px] text-slate-400">Affiliate Cap:</label>
+          <input type="range" id="affCapSlider" min="5" max="25" step="1" value="25" oninput="applyFilters()" class="w-20 accent-rose-500 cursor-pointer" />
+          <span id="affCapValue" class="text-xs font-mono text-slate-200 w-11">No Cap</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Top KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- KPI 1: Net GMV After Discounts -->
+      <div class="glass-card rounded-xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Net GMV (After Seller Disc.)</span>
+          <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiNetGMV" class="text-2xl font-bold font-mono text-white mt-2">S$0</div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Gross: <strong id="kpiGrossGMV" class="text-slate-300 font-mono">S$0</strong></span>
+          <span class="text-amber-400 font-mono" id="kpiDiscountDrag">-S$0 Vouchers</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: True Net Profit -->
+      <div class="glass-card rounded-xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">True Net Contribution Profit</span>
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiNetProfit" class="text-2xl font-bold font-mono text-emerald-400 mt-2">S$0</div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+          <span>After COGS, Fees, Affiliates &amp; Ads</span>
+          <span id="kpiLossMakingCount" class="text-rose-400 font-medium">0 bleeding SKUs</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: True Net Margin % -->
+      <div class="glass-card rounded-xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">True Net Margin %</span>
+          <span class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiNetMarginPct" class="text-2xl font-bold font-mono text-white mt-2">0.0%</div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+          <span>COGS Ratio: <strong id="kpiCogsPct" class="text-slate-300 font-mono">0%</strong></span>
+          <span>Ad TACoS: <strong id="kpiTacosPct" class="text-slate-300 font-mono">0%</strong></span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Platform & Affiliate Fee Drag -->
+      <div class="glass-card rounded-xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Platform &amp; Creator Fee Drag</span>
+          <span class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiFeeDrag" class="text-2xl font-bold font-mono text-rose-400 mt-2">S$0</div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Platform: <strong id="kpiPlatformFees" class="text-slate-300 font-mono">S$0</strong></span>
+          <span>Affiliates: <strong id="kpiAffiliateFees" class="text-slate-300 font-mono">S$0</strong></span>
+        </div>
+      </div>
+
+      <!-- KPI 5: Stockout / Dead-Stock Alerts -->
+      <div class="glass-card rounded-xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Inventory Risk &amp; Cash Trap</span>
+          <span class="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-3 mt-2">
+          <div id="kpiStockoutCount" class="text-xl font-bold font-mono text-rose-400">0 Stockout</div>
+          <span class="text-slate-600">/</span>
+          <div id="kpiDeadstockCount" class="text-xl font-bold font-mono text-amber-400">0 Dead-Stock</div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+          <span>&lt;10d Cover vs &gt;90d Cover</span>
+          <span>Dead Cash: <strong id="kpiDeadCash" class="text-amber-300 font-mono">S$0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Interactive Charts Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Chart 1: Channel Profit vs Fee & Ad Drag -->
+      <div class="glass-card rounded-xl p-5 flex flex-col">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Channel Economics: Profit vs. Drag</h2>
+            <p class="text-xs text-slate-400">Stacked breakdown of Net GMV across SG channels</p>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">SGD (S$)</span>
+        </div>
+        <div class="relative flex-1 min-h-[270px]">
+          <canvas id="channelChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: SKU Net Margin Leaderboard (Silent Killers) -->
+      <div class="glass-card rounded-xl p-5 flex flex-col">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white">SKU Net Profit Leaderboard &amp; Silent Killers</h2>
+            <p class="text-xs text-slate-400">Highlights high-GMV SKUs generating negative net profit</p>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20">Top &amp; Bottom SKUs</span>
+        </div>
+        <div class="relative flex-1 min-h-[270px]">
+          <canvas id="leaderboardChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: Inventory Runway & Cash Tied Up -->
+      <div class="glass-card rounded-xl p-5 flex flex-col">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Inventory Runway &amp; Cash Tied Up (COGS)</h2>
+            <p class="text-xs text-slate-400">Red (&lt;10d stockout risk) vs. Amber (&gt;90d overstock trap)</p>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Days of Cover</span>
+        </div>
+        <div class="relative flex-1 min-h-[270px]">
+          <canvas id="inventoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKU-Level P&L Ledger Table -->
+    <section class="glass-card rounded-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+            SKU-Level True Unit Economics &amp; Inventory Ledger
+            <span id="tableRowCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">18 SKUs</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Click any column header to sort. Red rows indicate negative contribution margin ("Silent Killers").</p>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <span class="flex items-center gap-1.5 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Loss-Making SKU
+          </span>
+          <span class="flex items-center gap-1.5 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> &lt;10d Stockout / &gt;90d Dead-Stock
+          </span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 bg-slate-900/90 text-[11px] font-mono uppercase text-slate-400">
+              <th class="py-3 px-3 sortable" onclick="sortTable('skuId')">SKU / Product <span id="sort-skuId"></span></th>
+              <th class="py-3 px-2.5 sortable" onclick="sortTable('channel')">Channel <span id="sort-channel"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('unitsSold')">Units <span id="sort-unitsSold"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('netPrice')">Net Price <span id="sort-netPrice"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('netGMV')">Net GMV <span id="sort-netGMV"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('totalCogs')">COGS <span id="sort-totalCogs"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('platformTransFeeSGD')">Plat + Tx Fee <span id="sort-platformTransFeeSGD"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('affiliateFeeSGD')">Creator Aff. <span id="sort-affiliateFeeSGD"></span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('adSpend')">Ads + Samples <span id="sort-adSpend"></span></th>
+              <th class="py-3 px-3 text-right sortable" onclick="sortTable('netProfit')">True Net Profit <span id="sort-netProfit">▼</span></th>
+              <th class="py-3 px-2.5 text-right sortable" onclick="sortTable('netMarginPct')">Margin % <span id="sort-netMarginPct"></span></th>
+              <th class="py-3 px-3 text-right sortable" onclick="sortTable('daysOfCover')">Stock Cover <span id="sort-daysOfCover"></span></th>
+            </tr>
+          </thead>
+          <tbody id="skuTableBody" class="divide-y divide-white/5 text-xs">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /*************************************************************************
+     * 1. PRE-LOADED REALISTIC SINGAPORE TIKTOK SHOP, SHOPEE & SHOPIFY DATA
+     *************************************************************************/
+    const DEFAULT_SKU_DATA = [
+      {
+        skuId: "TTS-SG-101",
+        productName: "Glass Skin Niacinamide 10% Glow Serum (30ml)",
+        category: "Beauty/Skincare",
+        channel: "TikTok Shop",
+        unitsSold: 1420,
+        sellingPrice: 36.00,
+        sellerDiscount: 6.00,
+        cogsPerUnit: 6.80,
+        platformCommPct: 8.72,
+        transFeePct: 3.27,
+        affiliatePct: 15.00,
+        adSpend: 6800.00,
+        sampleReturnCost: 740.00,
+        currentStock: 185,
+        avgDailySales: 47.3
+      },
+      {
+        skuId: "TTS-SG-102",
+        productName: "Centella Calming Hydrogel Mask (Box of 5)",
+        category: "Beauty/Skincare",
+        channel: "TikTok Shop",
+        unitsSold: 1950,
+        sellingPrice: 28.00,
+        sellerDiscount: 9.00,
+        cogsPerUnit: 5.90,
+        platformCommPct: 8.72,
+        transFeePct: 3.27,
+        affiliatePct: 20.00,
+        adSpend: 14200.00,
+        sampleReturnCost: 1650.00,
+        currentStock: 410,
+        avgDailySales: 65.0
+      },
+      {
+        skuId: "TTS-SG-103",
+        productName: "UV Defense Matte Sun Stick SPF50+ PA++++",
+        category: "Beauty/Skincare",
+        channel: "TikTok Shop",
+        unitsSold: 890,
+        sellingPrice: 32.00,
+        sellerDiscount: 4.00,
+        cogsPerUnit: 5.40,
+        platformCommPct: 8.72,
+        transFeePct: 3.27,
+        affiliatePct: 12.00,
+        adSpend: 3900.00,
+        sampleReturnCost: 420.00,
+        currentStock: 190,
+        avgDailySales: 29.7
+      },
+      {
+        skuId: "TTS-SG-104",
+        productName: "Ionic Cordless Hair Straightener Brush Pro",
+        category: "Lifestyle",
+        channel: "TikTok Shop",
+        unitsSold: 540,
+        sellingPrice: 79.00,
+        sellerDiscount: 14.00,
+        cogsPerUnit: 22.50,
+        platformCommPct: 9.81,
+        transFeePct: 3.27,
+        affiliatePct: 15.00,
+        adSpend: 9200.00,
+        sampleReturnCost: 1480.00,
+        currentStock: 110,
+        avgDailySales: 18.0
+      },
+      {
+        skuId: "TTS-SG-105",
+        productName: "MagSafe Cryo Phone Cooler & Vlog Mount",
+        category: "Accessories",
+        channel: "TikTok Shop",
+        unitsSold: 1120,
+        sellingPrice: 29.90,
+        sellerDiscount: 8.00,
+        cogsPerUnit: 8.90,
+        platformCommPct: 9.81,
+        transFeePct: 3.27,
+        affiliatePct: 18.00,
+        adSpend: 6400.00,
+        sampleReturnCost: 890.00,
+        currentStock: 680,
+        avgDailySales: 37.3
+      },
+      {
+        skuId: "TTS-SG-106",
+        productName: "Matcha Whisk & Ceramic Chawan Starter Kit",
+        category: "Lifestyle",
+        channel: "TikTok Shop",
+        unitsSold: 670,
+        sellingPrice: 45.00,
+        sellerDiscount: 5.00,
+        cogsPerUnit: 11.20,
+        platformCommPct: 7.09,
+        transFeePct: 3.27,
+        affiliatePct: 10.00,
+        adSpend: 2800.00,
+        sampleReturnCost: 310.00,
+        currentStock: 145,
+        avgDailySales: 22.3
+      },
+      {
+        skuId: "TTS-SG-107",
+        productName: "B5 Panthenol Barrier Repair Moisturizer 50ml",
+        category: "Beauty/Skincare",
+        channel: "TikTok Shop",
+        unitsSold: 760,
+        sellingPrice: 38.00,
+        sellerDiscount: 3.00,
+        cogsPerUnit: 6.50,
+        platformCommPct: 8.72,
+        transFeePct: 3.27,
+        affiliatePct: 12.00,
+        adSpend: 3400.00,
+        sampleReturnCost: 380.00,
+        currentStock: 195,
+        avgDailySales: 25.3
+      },
+      {
+        skuId: "SHP-SG-201",
+        productName: "Glass Skin Niacinamide 10% Glow Serum (30ml)",
+        category: "Beauty/Skincare",
+        channel: "Shopee",
+        unitsSold: 1150,
+        sellingPrice: 36.00,
+        sellerDiscount: 5.00,
+        cogsPerUnit: 6.80,
+        platformCommPct: 7.63,
+        transFeePct: 2.18,
+        affiliatePct: 5.00,
+        adSpend: 4600.00,
+        sampleReturnCost: 290.00,
+        currentStock: 210,
+        avgDailySales: 38.3
+      },
+      {
+        skuId: "SHP-SG-202",
+        productName: "Probiotic Overnight Lip Sleeping Mask (20g)",
+        category: "Beauty/Skincare",
+        channel: "Shopee",
+        unitsSold: 830,
+        sellingPrice: 24.00,
+        sellerDiscount: 4.00,
+        cogsPerUnit: 4.10,
+        platformCommPct: 7.63,
+        transFeePct: 2.18,
+        affiliatePct: 4.00,
+        adSpend: 2100.00,
+        sampleReturnCost: 180.00,
+        currentStock: 640,
+        avgDailySales: 27.7
+      },
+      {
+        skuId: "SHP-SG-203",
+        productName: "65W GaN Travel Adapter Universal Plug SG",
+        category: "Accessories",
+        channel: "Shopee",
+        unitsSold: 980,
+        sellingPrice: 39.90,
+        sellerDiscount: 9.00,
+        cogsPerUnit: 15.80,
+        platformCommPct: 8.72,
+        transFeePct: 2.18,
+        affiliatePct: 6.00,
+        adSpend: 9800.00,
+        sampleReturnCost: 920.00,
+        currentStock: 340,
+        avgDailySales: 32.7
+      },
+      {
+        skuId: "SHP-SG-204",
+        productName: "Aromatherapy Nebulizing Diffuser Walnut Wood",
+        category: "Lifestyle",
+        channel: "Shopee",
+        unitsSold: 420,
+        sellingPrice: 68.00,
+        sellerDiscount: 8.00,
+        cogsPerUnit: 17.50,
+        platformCommPct: 7.63,
+        transFeePct: 2.18,
+        affiliatePct: 5.00,
+        adSpend: 3100.00,
+        sampleReturnCost: 340.00,
+        currentStock: 1620,
+        avgDailySales: 14.0
+      },
+      {
+        skuId: "SHP-SG-205",
+        productName: "Titanium Insulated Tumbler 900ml w/ Straw",
+        category: "Lifestyle",
+        channel: "Shopee",
+        unitsSold: 610,
+        sellingPrice: 35.00,
+        sellerDiscount: 3.00,
+        cogsPerUnit: 8.40,
+        platformCommPct: 7.63,
+        transFeePct: 2.18,
+        affiliatePct: 3.00,
+        adSpend: 2400.00,
+        sampleReturnCost: 220.00,
+        currentStock: 490,
+        avgDailySales: 20.3
+      },
+      {
+        skuId: "SHP-SG-206",
+        productName: "Silk Anti-Frizz Pillowcase 22 Momme (Queen)",
+        category: "Lifestyle",
+        channel: "Shopee",
+        unitsSold: 290,
+        sellingPrice: 55.00,
+        sellerDiscount: 5.00,
+        cogsPerUnit: 14.20,
+        platformCommPct: 7.63,
+        transFeePct: 2.18,
+        affiliatePct: 0.00,
+        adSpend: 1850.00,
+        sampleReturnCost: 150.00,
+        currentStock: 1180,
+        avgDailySales: 9.7
+      },
+      {
+        skuId: "D2C-SG-301",
+        productName: "Complete Glass Skin 4-Step Routine Bundle",
+        category: "Beauty/Skincare",
+        channel: "Shopify",
+        unitsSold: 480,
+        sellingPrice: 118.00,
+        sellerDiscount: 10.00,
+        cogsPerUnit: 21.50,
+        platformCommPct: 0.00,
+        transFeePct: 3.40,
+        affiliatePct: 5.00,
+        adSpend: 11500.00,
+        sampleReturnCost: 450.00,
+        currentStock: 120,
+        avgDailySales: 16.0
+      },
+      {
+        skuId: "D2C-SG-302",
+        productName: "LED Red Light Therapy Sculpting Wand",
+        category: "Beauty/Skincare",
+        channel: "Shopify",
+        unitsSold: 310,
+        sellingPrice: 139.00,
+        sellerDiscount: 15.00,
+        cogsPerUnit: 31.00,
+        platformCommPct: 0.00,
+        transFeePct: 3.40,
+        affiliatePct: 8.00,
+        adSpend: 8900.00,
+        sampleReturnCost: 620.00,
+        currentStock: 950,
+        avgDailySales: 8.5
+      },
+      {
+        skuId: "D2C-SG-303",
+        productName: "Vegan Leather Laptop Sleeve 14-inch Waterproof",
+        category: "Accessories",
+        channel: "Shopify",
+        unitsSold: 220,
+        sellingPrice: 58.00,
+        sellerDiscount: 0.00,
+        cogsPerUnit: 13.50,
+        platformCommPct: 0.00,
+        transFeePct: 3.40,
+        affiliatePct: 0.00,
+        adSpend: 2100.00,
+        sampleReturnCost: 120.00,
+        currentStock: 880,
+        avgDailySales: 7.3
+      },
+      {
+        skuId: "D2C-SG-304",
+        productName: "Ergonomic Aluminum Foldable Laptop Stand",
+        category: "Accessories",
+        channel: "Shopify",
+        unitsSold: 340,
+        sellingPrice: 49.00,
+        sellerDiscount: 4.00,
+        cogsPerUnit: 11.00,
+        platformCommPct: 0.00,
+        transFeePct: 3.40,
+        affiliatePct: 0.00,
+        adSpend: 2950.00,
+        sampleReturnCost: 190.00,
+        currentStock: 310,
+        avgDailySales: 11.3
+      },
+      {
+        skuId: "TTS-SG-108",
+        productName: "Collagen Jelly Glow Stick Supplement (15 Sachets)",
+        category: "Beauty/Skincare",
+        channel: "TikTok Shop",
+        unitsSold: 1340,
+        sellingPrice: 34.00,
+        sellerDiscount: 7.50,
+        cogsPerUnit: 8.20,
+        platformCommPct: 8.72,
+        transFeePct: 3.27,
+        affiliatePct: 18.00,
+        adSpend: 11800.00,
+        sampleReturnCost: 1250.00,
+        currentStock: 210,
+        avgDailySales: 44.7
+      }
+    ];
+
+    // State Variables
+    let rawSkuData = JSON.parse(JSON.stringify(DEFAULT_SKU_DATA));
+    let processedSkus = [];
+    let currentSort = { key: 'netProfit', asc: true }; // Default sort shows bleeding SKUs at top
+
+    // Chart.js Instances
+    let channelChartInstance = null;
+    let leaderboardChartInstance = null;
+    let inventoryChartInstance = null;
+
+    // Currency Formatter (SGD)
+    const fmtSGD = (val) => {
+      const sign = val < 0 ? '-' : '';
+      return sign + 'S$' + Math.abs(val).toLocaleString('en-SG', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    };
+    const fmtSGDExact = (val) => {
+      const sign = val < 0 ? '-' : '';
+      return sign + 'S$' + Math.abs(val).toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    /*************************************************************************
+     * 2. CORE UNIT ECONOMICS CALCULATION ENGINE
+     *************************************************************************/
+    function computeRowMetrics(row, adTrimMultiplier, affiliateCap) {
+      const unitsSold = Number(row.unitsSold) || 0;
+      const sellingPrice = Number(row.sellingPrice) || 0;
+      const sellerDiscount = Number(row.sellerDiscount) || 0;
+      const cogsPerUnit = Number(row.cogsPerUnit) || 0;
+      const platformCommPct = Number(row.platformCommPct) || 0;
+      const transFeePct = Number(row.transFeePct) || 0;
+      const rawAffiliatePct = Number(row.affiliatePct) || 0;
+      const effectiveAffiliatePct = Math.min(rawAffiliatePct, affiliateCap);
+
+      const adSpend = (Number(row.adSpend) || 0) * adTrimMultiplier;
+      const sampleReturnCost = Number(row.sampleReturnCost) || 0;
+      const currentStock = Number(row.currentStock) || 0;
+      const avgDailySales = Number(row.avgDailySales) || 0.1;
+
+      const netPrice = Math.max(0, sellingPrice - sellerDiscount);
+      const grossGMV = unitsSold * sellingPrice;
+      const totalDiscounts = unitsSold * sellerDiscount;
+      const netGMV = unitsSold * netPrice;
+      const totalCogs = unitsSold * cogsPerUnit;
+
+      // Platform, Transaction & Creator Affiliate Fees (applied on Net GMV after seller discount)
+      const platformFeeSGD = netGMV * (platformCommPct / 100);
+      const transFeeSGD = netGMV * (transFeePct / 100);
+      const platformTransFeeSGD = platformFeeSGD + transFeeSGD;
+      const affiliateFeeSGD = netGMV * (effectiveAffiliatePct / 100);
+      const totalFeeDragSGD = platformTransFeeSGD + affiliateFeeSGD;
+
+      const totalMarketingAndSample = adSpend + sampleReturnCost;
+      const netProfit = netGMV - totalCogs - totalFeeDragSGD - totalMarketingAndSample;
+      const netMarginPct = netGMV > 0 ? (netProfit / netGMV) * 100 : 0;
+
+      const daysOfCover = avgDailySales > 0 ? currentStock / avgDailySales : 999;
+      const cashTiedInStock = currentStock * cogsPerUnit;
+
+      return {
+        ...row,
+        effectiveAffiliatePct,
+        adSpend,
+        netPrice,
+        grossGMV,
+        totalDiscounts,
+        netGMV,
+        totalCogs,
+        platformFeeSGD,
+        transFeeSGD,
+        platformTransFeeSGD,
+        affiliateFeeSGD,
+        totalFeeDragSGD,
+        totalMarketingAndSample,
+        netProfit,
+        netMarginPct,
+        daysOfCover,
+        cashTiedInStock
+      };
+    }
+
+    /*************************************************************************
+     * 3. FILTERING, KPI UPDATES & ORCHESTRATION
+     *************************************************************************/
+    function applyFilters() {
+      const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+      const channelVal = document.getElementById('channelFilter').value;
+      const categoryVal = document.getElementById('categoryFilter').value;
+      const marginVal = document.getElementById('marginFilter').value;
+
+      // What-if simulator controls
+      const adTrimPct = Number(document.getElementById('adTrimSlider').value);
+      const affCapVal = Number(document.getElementById('affCapSlider').value);
+
+      document.getElementById('adTrimValue').textContent = (adTrimPct > 0 ? '+' : '') + adTrimPct + '%';
+      document.getElementById('affCapValue').textContent = affCapVal >= 25 ? 'No Cap' : affCapVal + '%';
+
+      const adMultiplier = 1 + (adTrimPct / 100);
+
+      const allCalculated = rawSkuData.map(r => computeRowMetrics(r, adMultiplier, affCapVal));
+
+      processedSkus = allCalculated.filter(item => {
+        const matchesSearch = !searchVal ||
+          item.skuId.toLowerCase().includes(searchVal) ||
+          item.productName.toLowerCase().includes(searchVal);
+        const matchesChannel = channelVal === 'ALL' || item.channel === channelVal;
+        const matchesCategory = categoryVal === 'ALL' || item.category === categoryVal;
+
+        let matchesMargin = true;
+        if (marginVal === 'PROFITABLE') matchesMargin = item.netProfit > 0;
+        else if (marginVal === 'LOSS') matchesMargin = item.netProfit < 0;
+        else if (marginVal === 'LOW_MARGIN') matchesMargin = item.netMarginPct >= 0 && item.netMarginPct <= 10;
+
+        return matchesSearch && matchesChannel && matchesCategory && matchesMargin;
+      });
+
+      updateKPIs(processedSkus);
+      renderTable();
+      updateCharts(processedSkus);
+    }
+
+    function updateKPIs(skus) {
+      let grossGMV = 0, netGMV = 0, discounts = 0, totalCogs = 0;
+      let platformFees = 0, affiliateFees = 0, totalAds = 0, netProfit = 0;
+      let lossMakingCount = 0, stockoutCount = 0, deadstockCount = 0, deadCash = 0;
+
+      skus.forEach(s => {
+        grossGMV += s.grossGMV;
+        netGMV += s.netGMV;
+        discounts += s.totalDiscounts;
+        totalCogs += s.totalCogs;
+        platformFees += s.platformTransFeeSGD;
+        affiliateFees += s.affiliateFeeSGD;
+        totalAds += s.adSpend;
+        netProfit += s.netProfit;
+
+        if (s.netProfit < 0) lossMakingCount++;
+        if (s.daysOfCover < 10) stockoutCount++;
+        if (s.daysOfCover > 90) {
+          deadstockCount++;
+          deadCash += s.cashTiedInStock;
+        }
+      });
+
+      const netMarginPct = netGMV > 0 ? (netProfit / netGMV) * 100 : 0;
+      const cogsPct = netGMV > 0 ? (totalCogs / netGMV) * 100 : 0;
+      const tacosPct = netGMV > 0 ? (totalAds / netGMV) * 100 : 0;
+      const totalFeeDrag = platformFees + affiliateFees;
+
+      document.getElementById('kpiNetGMV').textContent = fmtSGD(netGMV);
+      document.getElementById('kpiGrossGMV').textContent = fmtSGD(grossGMV);
+      document.getElementById('kpiDiscountDrag').textContent = '-' + fmtSGD(discounts) + ' Vouchers';
+
+      const profitEl = document.getElementById('kpiNetProfit');
+      profitEl.textContent = fmtSGD(netProfit);
+      profitEl.className = `text-2xl font-bold font-mono mt-2 ${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('kpiLossMakingCount').textContent = `${lossMakingCount} bleeding SKU${lossMakingCount === 1 ? '' : 's'}`;
+
+      const marginEl = document.getElementById('kpiNetMarginPct');
+      marginEl.textContent = netMarginPct.toFixed(1) + '%';
+      marginEl.className = `text-2xl font-bold font-mono mt-2 ${netMarginPct >= 12 ? 'text-emerald-400' : netMarginPct >= 0 ? 'text-amber-400' : 'text-rose-400'}`;
+      document.getElementById('kpiCogsPct').textContent = cogsPct.toFixed(1) + '%';
+      document.getElementById('kpiTacosPct').textContent = tacosPct.toFixed(1) + '%';
+
+      document.getElementById('kpiFeeDrag').textContent = fmtSGD(totalFeeDrag);
+      document.getElementById('kpiPlatformFees').textContent = fmtSGD(platformFees);
+      document.getElementById('kpiAffiliateFees').textContent = fmtSGD(affiliateFees);
+
+      document.getElementById('kpiStockoutCount').textContent = `${stockoutCount} Stockout`;
+      document.getElementById('kpiDeadstockCount').textContent = `${deadstockCount} Overstock`;
+      document.getElementById('kpiDeadCash').textContent = fmtSGD(deadCash);
+    }
+
+    /*************************************************************************
+     * 4. SORTABLE SKU P&L TABLE RENDERING
+     *************************************************************************/
+    function sortTable(key) {
+      if (currentSort.key === key) {
+        currentSort.asc = !currentSort.asc;
+      } else {
+        currentSort.key = key;
+        currentSort.asc = key === 'skuId' || key === 'channel';
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('skuTableBody');
+      document.getElementById('tableRowCount').textContent = `${processedSkus.length} SKUs`;
+
+      // Update sort indicator arrows
+      const headers = ['skuId','channel','unitsSold','netPrice','netGMV','totalCogs','platformTransFeeSGD','affiliateFeeSGD','adSpend','netProfit','netMarginPct','daysOfCover'];
+      headers.forEach(h => {
+        const el = document.getElementById('sort-' + h);
+        if (el) el.textContent = currentSort.key === h ? (currentSort.asc ? '▲' : '▼') : '';
+      });
+
+      const sorted = [...processedSkus].sort((a, b) => {
+        const valA = a[currentSort.key];
+        const valB = b[currentSort.key];
+        if (typeof valA === 'string') {
+          return currentSort.asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return currentSort.asc ? valA - valB : valB - valA;
+      });
+
+      tbody.innerHTML = sorted.map(row => {
+        const isLoss = row.netProfit < 0;
+        const rowBg = isLoss
+          ? 'bg-rose-950/30 hover:bg-rose-900/40 border-l-2 border-l-rose-500'
+          : 'hover:bg-slate-800/60';
+
+        // Channel badge color
+        let channelBadge = '';
+        if (row.channel === 'TikTok Shop') {
+          channelBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-pink-500/15 text-pink-300 border border-pink-500/30">TikTok Shop</span>';
+        } else if (row.channel === 'Shopee') {
+          channelBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-orange-500/15 text-orange-300 border border-orange-500/30">Shopee SG</span>';
+        } else {
+          channelBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Shopify D2C</span>';
+        }
+
+        // Stock cover badge
+        let coverBadge = '';
+        if (row.daysOfCover < 10) {
+          coverBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30" title="Urgent Reorder Needed">${row.daysOfCover.toFixed(1)}d ⚠️</span>`;
+        } else if (row.daysOfCover > 90) {
+          coverBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30" title="Cash Tied Up: ${fmtSGD(row.cashTiedInStock)}">${row.daysOfCover.toFixed(0)}d 🐢</span>`;
+        } else {
+          coverBadge = `<span class="font-mono text-slate-300">${row.daysOfCover.toFixed(0)}d</span>`;
+        }
+
+        const totalAdSample = row.adSpend + row.sampleReturnCost;
+        const platPctTotal = (Number(row.platformCommPct) + Number(row.transFeePct)).toFixed(2);
+
+        return `
+          <tr class="${rowBg} transition-colors">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold text-indigo-400">${row.skuId}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">${row.category}</span>
+              </div>
+              <div class="text-slate-200 font-medium truncate max-w-[250px]" title="${row.productName}">${row.productName}</div>
+            </td>
+            <td class="py-3 px-2.5">${channelBadge}</td>
+            <td class="py-3 px-2.5 text-right font-mono text-slate-200">${row.unitsSold.toLocaleString()}</td>
+            <td class="py-3 px-2.5 text-right font-mono">
+              <div class="text-slate-200">${fmtSGDExact(row.netPrice)}</div>
+              ${row.sellerDiscount > 0 ? `<div class="text-[10px] text-amber-400/80">-S$${row.sellerDiscount.toFixed(2)} disc</div>` : ''}
+            </td>
+            <td class="py-3 px-2.5 text-right font-mono font-medium text-white">${fmtSGD(row.netGMV)}</td>
+            <td class="py-3 px-2.5 text-right font-mono text-slate-300">${fmtSGD(row.totalCogs)}</td>
+            <td class="py-3 px-2.5 text-right font-mono">
+              <div class="text-slate-300">${fmtSGD(row.platformTransFeeSGD)}</div>
+              <div class="text-[10px] text-slate-500">${platPctTotal}%</div>
+            </td>
+            <td class="py-3 px-2.5 text-right font-mono">
+              <div class="text-slate-300">${fmtSGD(row.affiliateFeeSGD)}</div>
+              <div class="text-[10px] text-slate-500">${row.effectiveAffiliatePct.toFixed(0)}%</div>
+            </td>
+            <td class="py-3 px-2.5 text-right font-mono">
+              <div class="text-slate-300">${fmtSGD(totalAdSample)}</div>
+              <div class="text-[10px] text-slate-500">Samples: ${fmtSGD(row.sampleReturnCost)}</div>
+            </td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${isLoss ? 'text-rose-400' : 'text-emerald-400'}">
+              ${fmtSGD(row.netProfit)}
+            </td>
+            <td class="py-3 px-2.5 text-right font-mono">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${
+                isLoss
+                  ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                  : row.netMarginPct < 10
+                  ? 'bg-amber-500/15 text-amber-300'
+                  : 'bg-emerald-500/15 text-emerald-300'
+              }">
+                ${row.netMarginPct.toFixed(1)}%
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right">
+              ${coverBadge}
+              <div class="text-[10px] font-mono text-slate-500">${row.currentStock} units</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 5. THREE INTERACTIVE CHARTS (Chart.js)
+     *************************************************************************/
+    Chart.defaults.color = '#94A3B8';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    function updateCharts(skus) {
+      renderChannelChart(skus);
+      renderLeaderboardChart(skus);
+      renderInventoryChart(skus);
+    }
+
+    // CHART 1: True Net Profit vs Fee, Affiliate & Ad Drag by Channel
+    function renderChannelChart(skus) {
+      const channels = ['TikTok Shop', 'Shopee', 'Shopify'];
+      const metricsByChannel = channels.map(ch => {
+        const subset = skus.filter(s => s.channel === ch);
+        return {
+          channel: ch,
+          netProfit: subset.reduce((acc, r) => acc + r.netProfit, 0),
+          platformFees: subset.reduce((acc, r) => acc + r.platformTransFeeSGD, 0),
+          affiliateFees: subset.reduce((acc, r) => acc + r.affiliateFeeSGD, 0),
+          adAndSamples: subset.reduce((acc, r) => acc + r.totalMarketingAndSample, 0),
+          cogs: subset.reduce((acc, r) => acc + r.totalCogs, 0)
+        };
+      });
+
+      const ctx = document.getElementById('channelChart').getContext('2d');
+      if (channelChartInstance) channelChartInstance.destroy();
+
+      channelChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: channels,
+          datasets: [
+            {
+              label: 'True Net Profit',
+              data: metricsByChannel.map(m => Math.round(m.netProfit)),
+              backgroundColor: '#10B981',
+              borderRadius: 4
+            },
+            {
+              label: 'Platform & Tx Fees',
+              data: metricsByChannel.map(m => Math.round(m.platformFees)),
+              backgroundColor: '#6366F1',
+              borderRadius: 4
+            },
+            {
+              label: 'Creator Affiliates',
+              data: metricsByChannel.map(m => Math.round(m.affiliateFees)),
+              backgroundColor: '#EC4899',
+              borderRadius: 4
+            },
+            {
+              label: 'Ad Spend & Samples',
+              data: metricsByChannel.map(m => Math.round(m.adAndSamples)),
+              backgroundColor: '#F59E0B',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtSGD(ctx.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: {
+                callback: (v) => 'S$' + (v / 1000).toFixed(0) + 'k',
+                font: { size: 10 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // CHART 2: SKU Net Profit Leaderboard (Highlighting Silent Killers)
+    function renderLeaderboardChart(skus) {
+      const sortedByProfit = [...skus].sort((a, b) => a.netProfit - b.netProfit);
+      // Pick up to 8 SKUs (bottom 4 silent killers + top 4 winners)
+      let displaySkus = [];
+      if (sortedByProfit.length <= 8) {
+        displaySkus = sortedByProfit;
+      } else {
+        displaySkus = [
+          ...sortedByProfit.slice(0, 4),
+          ...sortedByProfit.slice(-4)
+        ];
+      }
+
+      const ctx = document.getElementById('leaderboardChart').getContext('2d');
+      if (leaderboardChartInstance) leaderboardChartInstance.destroy();
+
+      leaderboardChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: displaySkus.map(s => s.skuId),
+          datasets: [
+            {
+              label: 'True Net Profit (SGD)',
+              data: displaySkus.map(s => Math.round(s.netProfit)),
+              backgroundColor: displaySkus.map(s => s.netProfit < 0 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(20, 184, 166, 0.85)'),
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0].dataIndex;
+                  return `${displaySkus[idx].skuId} — ${displaySkus[idx].productName}`;
+                },
+                label: (ctx) => {
+                  const sku = displaySkus[ctx.dataIndex];
+                  return [
+                    `Net Profit: ${fmtSGD(sku.netProfit)} (${sku.netMarginPct.toFixed(1)}%)`,
+                    `Net GMV: ${fmtSGD(sku.netGMV)} | Ads+Aff: ${fmtSGD(sku.adSpend + sku.affiliateFeeSGD)}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: {
+                callback: (v) => (v < 0 ? '-S$' : 'S$') + (Math.abs(v) / 1000).toFixed(1) + 'k',
+                font: { size: 10 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // CHART 3: Inventory Runway & Cash Tied Up in Slow-Moving Stock
+    function renderInventoryChart(skus) {
+      // Sort by cash tied in stock descending, show top 8
+      const topStockSkus = [...skus]
+        .sort((a, b) => b.daysOfCover - a.daysOfCover)
+        .slice(0, 8);
+
+      const ctx = document.getElementById('inventoryChart').getContext('2d');
+      if (inventoryChartInstance) inventoryChartInstance.destroy();
+
+      inventoryChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: topStockSkus.map(s => s.skuId),
+          datasets: [
+            {
+              label: 'Cash Tied Up in Stock (SGD)',
+              data: topStockSkus.map(s => Math.round(s.cashTiedInStock)),
+              backgroundColor: topStockSkus.map(s => {
+                if (s.daysOfCover < 10) return 'rgba(244, 63, 94, 0.85)';
+                if (s.daysOfCover > 90) return 'rgba(245, 158, 11, 0.85)';
+                return 'rgba(99, 102, 241, 0.75)';
+              }),
+              borderRadius: 4,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Days of Cover',
+              type: 'line',
+              data: topStockSkus.map(s => Math.round(s.daysOfCover)),
+              borderColor: '#38BDF8',
+              backgroundColor: '#38BDF8',
+              borderWidth: 2,
+              pointRadius: 3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const sku = topStockSkus[items[0].dataIndex];
+                  return `${sku.skuId} (${sku.productName})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              position: 'left',
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: {
+                callback: (v) => 'S$' + (v / 1000).toFixed(0) + 'k',
+                font: { size: 10 }
+              }
+            },
+            y1: {
+              position: 'right',
+              grid: { display: false },
+              ticks: {
+                callback: (v) => v + 'd',
+                font: { size: 10 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 6. SHEETJS CSV / XLSX IMPORT & SAMPLE CSV EXPORT
+     *************************************************************************/
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      setTimeout(() => banner.classList.add('hidden'), 6000);
+    }
+
+    // Download Sample CSV for live client demo
+    function downloadSampleCSV() {
+      const headers = [
+        "SKU ID",
+        "Product Name",
+        "Category",
+        "Channel",
+        "Units Sold",
+        "Selling Price (SGD)",
+        "Seller Discount (SGD)",
+        "COGS per Unit (SGD)",
+        "Platform Commission %",
+        "Transaction Fee %",
+        "Creator Affiliate %",
+        "Ad Spend Allocated (SGD)",
+        "Sample & Return Cost (SGD)",
+        "Current Stock Qty",
+        "Avg Daily Units Sold"
+      ];
+
+      const rows = rawSkuData.map(r => [
+        r.skuId,
+        `"${r.productName.replace(/"/g, '""')}"`,
+        r.category,
+        r.channel,
+        r.unitsSold,
+        r.sellingPrice,
+        r.sellerDiscount,
+        r.cogsPerUnit,
+        r.platformCommPct,
+        r.transFeePct,
+        r.affiliatePct,
+        r.adSpend,
+        r.sampleReturnCost,
+        r.currentStock,
+        r.avgDailySales
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MarginPulse_SG_TikTokShop_Sample_Export.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("Sample CSV downloaded! You can edit it in Excel and re-upload via 'Upload Client CSV/XLSX'.");
+    }
+
+    // Handle CSV/XLSX Upload via SheetJS
+    document.getElementById('fileInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet, { defval: 0 });
+
+          if (!jsonRows.length) {
+            alert("The uploaded file appears to be empty.");
+            return;
+          }
+
+          const mapped = jsonRows.map((row, idx) => ({
+            skuId: String(row['SKU ID'] || row['skuId'] || `SKU-${idx + 1}`),
+            productName: String(row['Product Name'] || row['productName'] || 'Unnamed Product'),
+            category: String(row['Category'] || row['category'] || 'Beauty/Skincare'),
+            channel: String(row['Channel'] || row['channel'] || 'TikTok Shop'),
+            unitsSold: parseFloat(row['Units Sold'] ?? row['unitsSold'] ?? 0),
+            sellingPrice: parseFloat(row['Selling Price (SGD)'] ?? row['sellingPrice'] ?? 0),
+            sellerDiscount: parseFloat(row['Seller Discount (SGD)'] ?? row['sellerDiscount'] ?? 0),
+            cogsPerUnit: parseFloat(row['COGS per Unit (SGD)'] ?? row['cogsPerUnit'] ?? 0),
+            platformCommPct: parseFloat(row['Platform Commission %'] ?? row['platformCommPct'] ?? 8.72),
+            transFeePct: parseFloat(row['Transaction Fee %'] ?? row['transFeePct'] ?? 3.27),
+            affiliatePct: parseFloat(row['Creator Affiliate %'] ?? row['affiliatePct'] ?? 0),
+            adSpend: parseFloat(row['Ad Spend Allocated (SGD)'] ?? row['adSpend'] ?? 0),
+            sampleReturnCost: parseFloat(row['Sample & Return Cost (SGD)'] ?? row['sampleReturnCost'] ?? 0),
+            currentStock: parseFloat(row['Current Stock Qty'] ?? row['currentStock'] ?? 0),
+            avgDailySales: parseFloat(row['Avg Daily Units Sold'] ?? row['avgDailySales'] ?? 1)
+          }));
+
+          rawSkuData = mapped;
+          applyFilters();
+          showToast(`Loaded ${mapped.length} SKUs from "${file.name}"! All KPIs and charts updated.`);
+        } catch (err) {
+          console.error(err);
+          alert("Error parsing file. Please ensure it matches the Sample CSV column headers.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    function resetDemoData() {
+      rawSkuData = JSON.parse(JSON.stringify(DEFAULT_SKU_DATA));
+      document.getElementById('searchInput').value = '';
+      document.getElementById('channelFilter').value = 'ALL';
+      document.getElementById('categoryFilter').value = 'ALL';
+      document.getElementById('marginFilter').value = 'ALL';
+      document.getElementById('adTrimSlider').value = 0;
+      document.getElementById('affCapSlider').value = 25;
+      applyFilters();
+      showToast("Reset to default Singapore TikTok Shop, Shopee & Shopify demo dataset (18 SKUs).");
+    }
+
+    // Initialize Dashboard on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
